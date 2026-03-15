@@ -1,5 +1,4 @@
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
 import { jwtDecode, JwtPayload } from "jwt-decode";
 import { toast } from 'react-toastify';
 import { useAuth } from "../context/AuthContext";
@@ -38,6 +37,7 @@ export function useSessionTimeout() {
     } catch (error) {
       handleManualLogout();
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user?.token]);
 
   const handleContinueSession = async () => {
