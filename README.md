@@ -1,42 +1,51 @@
-## Users Management App (Coding Challenge)
-Este proyecto es una aplicación de gestión de usuarios desarrollada con React y TypeScript. La aplicación permite la autenticación, gestión de perfiles, estudios y direcciones, conectándose a una API REST externa.
+# Users App
 
-## Stack Tecnológico
-Core: React 19 + TypeScript.
+User management web app built with **React 19 and TypeScript** as a coding challenge.
+It consumes the [User Management API](https://github.com/music1991/UserManagementAPI) (ASP.NET Core)
+and covers authentication, profile management and an admin area.
 
-Estilos: Tailwind CSS + Lucide React (iconos).
-Formularios: React Hook Form + Yup (validación).
-Comunicación: Axios (con interceptores para JWT).
-Navegación: React Router Dom.
-Notificaciones: React Toastify.
+## Features
 
-## Arquitectura del Proyecto
-El proyecto sigue una estructura modular basada en la separación de responsabilidades:
+- Login and registration with form validation (React Hook Form + Yup)
+- JWT session with **automatic refresh token** through Axios interceptors
+- Session expiration warning after inactivity
+- Public, protected and **role-based routes** (user / admin)
+- Profile: update email and password, manage addresses and education history (create, edit, delete)
+- Admin area: user list, user detail, role changes and management of each user's addresses and studies
 
-src/api: Configuración de Axios y definiciones de los servicios de la API.
-src/context: Manejo del estado global de autenticación.
-src/hooks: Hooks personalizados para la lógica de negocio (Profile, Studies, Address, etc.).
-src/components: Componentes de interfaz reutilizables.
-src/pages: Vistas principales de la aplicación.
+## Tech stack
 
-## Configuración e Instalación
-Clonar el repositorio:
+React 19, TypeScript, React Router, Axios, React Hook Form, Yup, jwt-decode, Tailwind CSS,
+Lucide icons and React Toastify.
 
-Bash
-git clone [<https://github.com/music1991/users-app>]
-cd users-app
-Instalar dependencias:
+## Project structure
 
-Bash
+```
+src/
+├── api/        # Axios instance (JWT + refresh interceptors) and API services
+├── context/    # authentication state
+├── hooks/      # business logic per domain (profile, users, addresses, studies, session timeout)
+├── components/ # reusable UI: modals, tables, section cards
+├── layouts/    # main layout with navbar
+├── pages/      # Login, Register, Profile, Users, UserDetail
+├── routes/     # public, protected and role guards
+└── utils/      # validation schemas, session and date helpers
+```
+
+## Getting started
+
+Requirements: Node.js 18+ and the [User Management API](https://github.com/music1991/UserManagementAPI) running.
+
+```bash
 npm install
-Variables de Entorno:
-Crea un archivo .env.local en la raíz del proyecto y agrega la URL de la API:
+```
 
-Fragmento de código
-REACT_APP_BASE_URL_USERS_MANAGEMENT_API=https://localhost:{port}/api
+Create `.env.local` in the project root:
 
+```
+REACT_APP_BASE_URL_USERS_MANAGEMENT_API=https://localhost:<api-port>/api
+```
 
-## Iniciar la aplicación:
-
-Bash
-npm start
+```bash
+npm start   # http://localhost:3000
+```
