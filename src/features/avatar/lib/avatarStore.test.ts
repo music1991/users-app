@@ -56,4 +56,20 @@ describe("avatarStore", () => {
 
     expect(listener).toHaveBeenCalledTimes(2);
   });
+
+  test("al cambiar el email, el avatar pasa a la nueva cuenta", () => {
+    const store = createAvatarStore(memoryStorage());
+    store.save("ana@mail.com", PHOTO_A);
+
+    store.rename("ana@mail.com", "ana.nueva@mail.com");
+
+    expect(store.get("ana.nueva@mail.com")).toBe(PHOTO_A);
+    expect(store.get("ana@mail.com")).toBeNull();
+  });
+
+  test("cambiar el email de un usuario sin avatar no crea uno", () => {
+    const store = createAvatarStore(memoryStorage());
+    store.rename("ana@mail.com", "ana.nueva@mail.com");
+    expect(store.get("ana.nueva@mail.com")).toBeNull();
+  });
 });

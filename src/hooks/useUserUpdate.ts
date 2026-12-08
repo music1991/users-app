@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { UserProfile, UserRole } from '../types/user';
 import { userService } from '../api/userApi';
 import { toast } from 'react-toastify';
+import { avatarStore } from '../features/avatar/useAvatar';
 
 type UpdateProfileField = <K extends keyof UserProfile>(
   key: K,
@@ -10,7 +11,8 @@ type UpdateProfileField = <K extends keyof UserProfile>(
 
 export const useUserUpdate = (
   userId: number | undefined,
-  updateProfileField?: UpdateProfileField
+  updateProfileField?: UpdateProfileField,
+  currentEmail?: string
 ) => {
   const [isUpdating, setIsUpdating] = useState(false);
 
@@ -30,6 +32,7 @@ export const useUserUpdate = (
     try {
       await userService.updateEmail(userId, newEmail);
 
+      if (currentEmail) avatarStore.rename(currentEmail, newEmail);
       updateProfileField?.("email", newEmail);
       toast.success("Correo actualizado")
       handleCloseEmailModal();

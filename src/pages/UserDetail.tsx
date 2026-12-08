@@ -50,7 +50,7 @@ function UserDetail() {
     handleCloseEmailModal,
     handleOpenRoleModal,
     handleCloseRoleModal
-  } = useUserUpdate(profile?.id, updateProfileField);
+  } = useUserUpdate(profile?.id, updateProfileField, profile?.email);
 
   const {
     isPasswordModalOpen,

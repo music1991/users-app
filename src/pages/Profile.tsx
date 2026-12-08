@@ -40,7 +40,7 @@ function Profile() {
     isEmailModalOpen,
     handleOpenEmailModal,
     handleCloseEmailModal,
-  } = useUserUpdate(profile?.id, updateProfileField);
+  } = useUserUpdate(profile?.id, updateProfileField, profile?.email);
 
   const {
     isPasswordModalOpen,
