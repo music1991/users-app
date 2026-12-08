@@ -47,7 +47,7 @@ export function useAddress({ owner }: UseAddressOptions) {
 
       setAddresses(validAddresses);
     } catch (err: any) {
-      setError(err.response?.data?.message || "Error al cargar direcciones");
+      setError(err.response?.data?.message || "addresses.loadError");
       setAddresses([]);
     } finally {
       setLoading(false);
@@ -87,7 +87,7 @@ export function useAddress({ owner }: UseAddressOptions) {
       handleCloseAddressModal();
       await fetchAddresses();
     } catch (err: any) {
-      setError(err.response?.data?.message || "Error al guardar direccion");
+      setError(err.response?.data?.message || "addresses.saveError");
       throw err;
     }
   };
@@ -111,7 +111,7 @@ export function useAddress({ owner }: UseAddressOptions) {
       handleCloseDeleteAddressModal();
       await fetchAddresses();
     } catch (err: any) {
-      setError(err.response?.data?.message || "Error al borrar direccion");
+      setError(err.response?.data?.message || "addresses.deleteError");
     } finally {
       setIsDeletingAddress(false);
     }

@@ -3,6 +3,7 @@ import { UserProfile, UserRole } from '../types/user';
 import { userService } from '../api/userApi';
 import { toast } from 'react-toastify';
 import { avatarStore } from '../features/avatar/useAvatar';
+import { useTranslation } from "../i18n/I18nProvider";
 
 type UpdateProfileField = <K extends keyof UserProfile>(
   key: K,
@@ -15,6 +16,7 @@ export const useUserUpdate = (
   currentEmail?: string
 ) => {
   const [isUpdating, setIsUpdating] = useState(false);
+  const { t } = useTranslation();
 
   const [isEmailModalOpen, setIsEmailModalOpen] = useState(false);
   const [isRoleModalOpen, setIsRoleModalOpen] = useState(false);
@@ -34,10 +36,10 @@ export const useUserUpdate = (
 
       if (currentEmail) avatarStore.rename(currentEmail, newEmail);
       updateProfileField?.("email", newEmail);
-      toast.success("Correo actualizado")
+      toast.success(t("emailModal.updated"));
       handleCloseEmailModal();
     } catch (err: any) {
-      const errorMessage = err.response?.data || "Error inesperado";
+      const errorMessage = err.response?.data || t("common.unexpectedError");
 
       toast.error(`${errorMessage}`);
     } finally {
@@ -53,10 +55,10 @@ export const useUserUpdate = (
       await userService.updateRole(userId, newRole);
 
       updateProfileField?.("role", newRole);
-      toast.success("Rol actualizado")
+      toast.success(t("roleModal.updated"));
       handleCloseRoleModal();
     } catch (err: any) {
-      toast.error("Error actualizar Role");
+      toast.error(t("roleModal.error"));
     } finally {
       setIsUpdating(false);
     }

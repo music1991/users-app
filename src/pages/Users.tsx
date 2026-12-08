@@ -3,6 +3,7 @@ import { Loader2 } from "lucide-react";
 import ConfirmModal from "../components/ConfirmModal";
 import UsersTable from "../components/UsersTable";
 import { useUsers } from "../hooks/useUsers";
+import { useErrorText } from "../i18n/I18nProvider";
 
 function Users() {
   const {
@@ -16,6 +17,7 @@ function Users() {
     handleCloseDeleteModal,
     handleConfirmDeleteUser,
   } = useUsers();
+  const errorText = useErrorText();
 
   return (
     <>
@@ -37,7 +39,7 @@ function Users() {
 
         {error && (
           <p className="text-red-600 bg-red-50 border border-red-200 rounded-lg p-3">
-            {error}
+            {errorText(error)}
           </p>
         )}
 

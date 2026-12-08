@@ -3,6 +3,7 @@ import { jwtDecode, JwtPayload } from "jwt-decode";
 import { toast } from 'react-toastify';
 import { useAuth } from "../context/AuthContext";
 import { refreshTokenRequest } from "../api/authApi";
+import { useTranslation } from "../i18n/I18nProvider";
 
 const WARNING_THRESHOLD = Number(process.env.REACT_APP_SESSION_WARNING_THRESHOLD) || 5000;
 
@@ -11,6 +12,7 @@ export function useSessionTimeout() {
   
   const [showWarning, setShowWarning] = useState<boolean>(false);
   const [isRefreshing, setIsRefreshing] = useState<boolean>(false);
+  const { t } = useTranslation();
 
   useEffect(() => {
     if (!user?.token) return;
@@ -49,7 +51,7 @@ export function useSessionTimeout() {
       login(data);
       setShowWarning(false);
     } catch (error) {
-      toast.error("Tu sesión expiro");
+      toast.error(t("session.expired"));
       handleManualLogout();
     } finally {
       setIsRefreshing(false);
