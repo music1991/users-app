@@ -5,6 +5,7 @@ import { LogOut } from "lucide-react";
 import { useState } from "react";
 import ConfirmModal from "./ConfirmModal";
 import { toast } from "react-toastify";
+import UserAvatar from "../features/avatar/components/UserAvatar";
 
 function Navbar() {
   const { user, logout } = useAuth();
@@ -27,11 +28,14 @@ function Navbar() {
   return (
     <nav className="bg-white shadow-md border-b">
       <div className="max-w-6xl mx-auto px-4 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div>
-          <h1 className="text-xl font-bold text-gray-800">Usuarios App</h1>
-          <p className="text-sm text-gray-500">
-            {user?.email} - {user?.role}
-          </p>
+        <div className="flex items-center gap-3 min-w-0">
+          {user && <UserAvatar email={user.email} size="md" />}
+          <div className="min-w-0">
+            <h1 className="text-xl font-bold text-gray-800">Usuarios App</h1>
+            <p className="text-sm text-gray-500 truncate">
+              {user?.email} - {user?.role}
+            </p>
+          </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">

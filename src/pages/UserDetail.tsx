@@ -19,6 +19,7 @@ import { ArrowLeft, Mail, RefreshCw, UserCog } from "lucide-react";
 import { OwnerType, ResourceOwner } from "../types/auth";
 import { UserRole } from "../types/user";
 import { useUserUpdate } from "../hooks/useUserUpdate";
+import UserAvatar from "../features/avatar/components/UserAvatar";
 
 function UserDetail() {
   const { id } = useParams();
@@ -49,7 +50,7 @@ function UserDetail() {
     handleCloseEmailModal,
     handleOpenRoleModal,
     handleCloseRoleModal
-  } = useUserUpdate(profile?.id, updateProfileField);
+  } = useUserUpdate(profile?.id, updateProfileField, profile?.email);
 
   const {
     isPasswordModalOpen,
@@ -127,9 +128,12 @@ function UserDetail() {
       </button>
 
       <div className="px-4 md:px-10">
-        <div className="mb-8">
-          <h2 className="text-2xl font-bold text-gray-800">Detalles del Usuario</h2>
-          <p className="text-sm text-gray-500">Información completa del usuario seleccionado</p>
+        <div className="mb-8 flex items-center gap-4">
+          {profile && <UserAvatar email={profile.email} size="lg" />}
+          <div>
+            <h2 className="text-2xl font-bold text-gray-800">Detalles del Usuario</h2>
+            <p className="text-sm text-gray-500">Información completa del usuario seleccionado</p>
+          </div>
         </div>
 
         <StatusMessage loading={profileLoading} error={profileError} loadingText="Cargando detalles..." />
