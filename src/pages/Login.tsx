@@ -7,12 +7,15 @@ import { useAuth } from "../context/AuthContext";
 import { loginSchema } from "../utils/validationSchemas";
 import { LoginRequest } from "../types/auth";
 import { useErrorText } from "../i18n/I18nProvider";
+import { useTranslation } from "../i18n/I18nProvider";
+import LanguageSelector from "../i18n/LanguageSelector";
 
 function Login() {
   const navigate = useNavigate();
   const { login } = useAuth();
   const [serverError, setServerError] = useState("");
   const errorText = useErrorText();
+  const { t } = useTranslation();
 
   const {
     register,
@@ -29,25 +32,26 @@ function Login() {
       login(response);
       navigate("/profile", { replace: true });
     } catch (err: any) {
-      setServerError(err.response?.data?.message || "Error al iniciar sesión");
+      setServerError(err.response?.data?.message || t("login.error"));
     }
   };
 
   return (
-    <div className="min-h-screen bg-gray-100 flex items-center justify-center px-4">
+    <div className="min-h-screen bg-gray-100 flex items-center justify-center px-4 relative">
+      <LanguageSelector className="absolute top-4 right-4" />
       <div className="w-full max-w-md bg-white shadow-md rounded-2xl p-6 sm:p-8 animate-in fade-in zoom-in-95 duration-300">
         <div className="mb-6 text-center">
-          <h1 className="text-2xl sm:text-3xl font-bold text-gray-800">Iniciar sesión</h1>
-          <p className="text-sm text-gray-500 mt-2">Ingresa tus credenciales</p>
+          <h1 className="text-2xl sm:text-3xl font-bold text-gray-800">{t("login.title")}</h1>
+          <p className="text-sm text-gray-500 mt-2">{t("login.subtitle")}</p>
         </div>
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
           <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-1 ml-1">Correo</label>
+            <label className="block text-sm font-semibold text-gray-700 mb-1 ml-1">{t("fields.email")}</label>
             <input
               {...register("email")}
               type="email"
-              placeholder="correo@ejemplo.com"
+              placeholder={t("fields.emailPlaceholder")}
               className={`w-full rounded-xl border px-4 py-3 outline-none transition-all focus:ring-2 ${
                 errors.email 
                   ? "border-red-500 focus:ring-red-100" 
@@ -60,7 +64,7 @@ function Login() {
           </div>
 
           <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-1 ml-1">Contraseña</label>
+            <label className="block text-sm font-semibold text-gray-700 mb-1 ml-1">{t("fields.password")}</label>
             <input
               {...register("password")}
               type="password"
@@ -90,17 +94,17 @@ function Login() {
             {isSubmitting ? (
               <>
                 <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                <span>Entrando...</span>
+                <span>{t("login.submitting")}</span>
               </>
             ) : (
-              "Entrar"
+              t("login.submit")
             )}
           </button>
         </form>
 
         <p className="text-sm text-center text-gray-600 mt-6">
-          ¿No tienes cuenta?{" "}
-          <Link to="/register" className="text-blue-600 font-bold hover:underline">Regístrate</Link>
+          {t("login.noAccount")}{" "}
+          <Link to="/register" className="text-blue-600 font-bold hover:underline">{t("login.registerLink")}</Link>
         </p>
       </div>
     </div>
