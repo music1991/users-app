@@ -6,11 +6,13 @@ import { loginRequest } from "../api/authApi";
 import { useAuth } from "../context/AuthContext";
 import { loginSchema } from "../utils/validationSchemas";
 import { LoginRequest } from "../types/auth";
+import { useErrorText } from "../i18n/I18nProvider";
 
 function Login() {
   const navigate = useNavigate();
   const { login } = useAuth();
   const [serverError, setServerError] = useState("");
+  const errorText = useErrorText();
 
   const {
     register,
@@ -53,7 +55,7 @@ function Login() {
               }`}
             />
             {errors.email && (
-              <p className="text-red-500 text-xs mt-1 ml-1 font-medium">{errors.email.message}</p>
+              <p className="text-red-500 text-xs mt-1 ml-1 font-medium">{errorText(errors.email.message)}</p>
             )}
           </div>
 
@@ -70,7 +72,7 @@ function Login() {
               }`}
             />
             {errors.password && (
-              <p className="text-red-500 text-xs mt-1 ml-1 font-medium">{errors.password.message}</p>
+              <p className="text-red-500 text-xs mt-1 ml-1 font-medium">{errorText(errors.password.message)}</p>
             )}
           </div>
 

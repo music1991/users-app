@@ -2,6 +2,7 @@ import React, { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { passwordUpdateSchema } from "../utils/validationSchemas";
+import { useErrorText } from "../i18n/I18nProvider";
 
 interface PasswordModalProps {
   isOpen: boolean;
@@ -21,6 +22,7 @@ const PasswordModal: React.FC<PasswordModalProps> = ({
   isOwnProfile,
 }) => {
   const needsCurrent = isOwnProfile || !isAdmin;
+  const errorText = useErrorText();
 
   const {
     register,
@@ -69,7 +71,7 @@ const PasswordModal: React.FC<PasswordModalProps> = ({
                 placeholder="•••••••"
               />
               {errors.currentPassword && (
-                <p className="text-red-500 text-xs mt-1 ml-1">{errors.currentPassword.message}</p>
+                <p className="text-red-500 text-xs mt-1 ml-1">{errorText(errors.currentPassword.message)}</p>
               )}
             </div>
           )}
@@ -88,7 +90,7 @@ const PasswordModal: React.FC<PasswordModalProps> = ({
               placeholder="•••••••"
             />
             {errors.newPassword && (
-              <p className="text-red-500 text-xs mt-1 ml-1">{errors.newPassword.message}</p>
+              <p className="text-red-500 text-xs mt-1 ml-1">{errorText(errors.newPassword.message)}</p>
             )}
           </div>
 
@@ -106,7 +108,7 @@ const PasswordModal: React.FC<PasswordModalProps> = ({
               placeholder="•••••••"
             />
             {errors.confirmPassword && (
-              <p className="text-red-500 text-xs mt-1 ml-1">{errors.confirmPassword.message}</p>
+              <p className="text-red-500 text-xs mt-1 ml-1">{errorText(errors.confirmPassword.message)}</p>
             )}
           </div>
 

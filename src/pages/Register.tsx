@@ -5,10 +5,12 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import { registerRequest } from "../api/authApi";
 import { registerSchema } from "../utils/validationSchemas";
 import { RegisterRequest } from "../types/auth";
+import { useErrorText } from "../i18n/I18nProvider";
 
 function Register() {
   const [serverError, setServerError] = useState("");
   const [success, setSuccess] = useState("");
+  const errorText = useErrorText();
 
   const {
     register,
@@ -54,7 +56,7 @@ function Register() {
                 errors.email ? "border-red-500 focus:ring-red-100" : "border-gray-300 focus:ring-green-100 focus:border-green-500"
               }`}
             />
-            {errors.email && <p className="text-red-500 text-xs mt-1 ml-1 font-medium">{errors.email.message}</p>}
+            {errors.email && <p className="text-red-500 text-xs mt-1 ml-1 font-medium">{errorText(errors.email.message)}</p>}
           </div>
 
           <div>
@@ -67,7 +69,7 @@ function Register() {
                 errors.password ? "border-red-500 focus:ring-red-100" : "border-gray-300 focus:ring-green-100 focus:border-green-500"
               }`}
             />
-            {errors.password && <p className="text-red-500 text-xs mt-1 ml-1 font-medium">{errors.password.message}</p>}
+            {errors.password && <p className="text-red-500 text-xs mt-1 ml-1 font-medium">{errorText(errors.password.message)}</p>}
           </div>
 
           {serverError && (

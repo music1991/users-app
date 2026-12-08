@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { updateEmailSchema } from "../utils/validationSchemas";
+import { useErrorText } from "../i18n/I18nProvider";
 
 interface EmailModalProps {
   isOpen: boolean;
@@ -12,6 +13,7 @@ interface EmailModalProps {
 }
 
 function EmailModal({ isOpen, onClose, onSave, currentEmail, isLoading }: EmailModalProps) {
+  const errorText = useErrorText();
   const {
     register,
     handleSubmit,
@@ -59,7 +61,7 @@ function EmailModal({ isOpen, onClose, onSave, currentEmail, isLoading }: EmailM
             />
             {errors.email && (
               <p className="text-red-500 text-xs mt-1 ml-1 font-medium">
-                {errors.email.message}
+                {errorText(errors.email.message)}
               </p>
             )}
           </div>

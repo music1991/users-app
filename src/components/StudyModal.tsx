@@ -4,6 +4,7 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import { CreateStudyRequest, Study } from "../types/study";
 import { studySchema } from "../utils/validationSchemas";
 import { formatToDate, formatToISO } from "../utils/date";
+import { useErrorText } from "../i18n/I18nProvider";
 
 interface StudyModalProps {
   isOpen: boolean;
@@ -20,6 +21,7 @@ function StudyModal({
   onSave,
   studyToEdit,
 }: StudyModalProps) {
+  const errorText = useErrorText();
   const {
     register,
     handleSubmit,
@@ -90,7 +92,7 @@ function StudyModal({
               placeholder="Ej: Licenciatura en Sistemas"
             />
             {errors.title && (
-              <p className="text-red-500 text-xs font-medium ml-1">{errors.title.message}</p>
+              <p className="text-red-500 text-xs font-medium ml-1">{errorText(errors.title.message)}</p>
             )}
           </div>
 
@@ -109,7 +111,7 @@ function StudyModal({
               placeholder="Ej: Universidad Nacional"
             />
             {errors.institution && (
-              <p className="text-red-500 text-xs font-medium ml-1">{errors.institution.message}</p>
+              <p className="text-red-500 text-xs font-medium ml-1">{errorText(errors.institution.message)}</p>
             )}
           </div>
 
@@ -127,7 +129,7 @@ function StudyModal({
               }`}
             />
             {errors.completionDate && (
-              <p className="text-red-500 text-xs font-medium ml-1">{errors.completionDate.message}</p>
+              <p className="text-red-500 text-xs font-medium ml-1">{errorText(errors.completionDate.message)}</p>
             )}
           </div>
 

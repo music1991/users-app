@@ -3,6 +3,7 @@ import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { Address, CreateAddressRequest } from "../types/address";
 import { addressSchema } from "../utils/validationSchemas";
+import { useErrorText } from "../i18n/I18nProvider";
 
 interface AddressModalProps {
   isOpen: boolean;
@@ -19,6 +20,7 @@ function AddressModal({
   onSave,
   addressToEdit,
 }: AddressModalProps) {
+  const errorText = useErrorText();
   const {
     register,
     handleSubmit,
@@ -86,7 +88,7 @@ function AddressModal({
               placeholder="Nombre de la Calle / Número"
             />
             {errors.street && (
-              <p className="text-red-500 text-xs mt-1">{errors.street.message}</p>
+              <p className="text-red-500 text-xs mt-1">{errorText(errors.street.message)}</p>
             )}
           </div>
 
@@ -103,7 +105,7 @@ function AddressModal({
               placeholder="Nombre de la Ciudad"
             />
             {errors.city && (
-              <p className="text-red-500 text-xs mt-1">{errors.city.message}</p>
+              <p className="text-red-500 text-xs mt-1">{errorText(errors.city.message)}</p>
             )}
           </div>
 
@@ -120,7 +122,7 @@ function AddressModal({
               placeholder="Nombre del País"
             />
             {errors.country && (
-              <p className="text-red-500 text-xs mt-1">{errors.country.message}</p>
+              <p className="text-red-500 text-xs mt-1">{errorText(errors.country.message)}</p>
             )}
           </div>
 
