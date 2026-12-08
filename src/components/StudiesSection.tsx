@@ -2,6 +2,7 @@ import { Study } from "../types/study";
 import SectionCard from "./SectionCard";
 import SectionHeader from "./SectionHeader";
 import StudyItemCard from "./StudyItemCard";
+import { useTranslation } from "../i18n/I18nProvider";
 
 type StudiesSectionProps = {
   studies: Study[];
@@ -20,10 +21,11 @@ function StudiesSection({
   onDelete,
   readOnly = false,
 }: StudiesSectionProps) {
+  const { t } = useTranslation();
   return (
     <SectionCard>
       <SectionHeader
-        title="Estudios"
+        title={t("studies.title")}
         subtitle={subtitle}
         onAction={onAdd}
         isEdit={false}
@@ -43,7 +45,7 @@ function StudiesSection({
         </div>
       ) : (
         <p className="text-gray-500 italic py-4">
-            No hay estudios registrados.
+            {t("studies.empty")}
           </p>
       )}
     </SectionCard>

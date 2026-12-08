@@ -26,7 +26,7 @@ export function useStudies({ owner }: UseStudiesOptions) {
       const data = await getStudies(owner);
       setStudies(data);
     } catch (err: any) {
-      setError(err.response?.data?.message || "Error al cargar Estudios");
+      setError(err.response?.data?.message || "studies.loadError");
     } finally {
       setLoading(false);
     }
@@ -68,7 +68,7 @@ export function useStudies({ owner }: UseStudiesOptions) {
       handleCloseStudyModal();
       await fetchStudies();
     } catch (err: any) {
-      setError(err.response?.data?.message || "Error al guardar Estudio");
+      setError(err.response?.data?.message || "studies.saveError");
       throw err;
     }
   };
@@ -92,7 +92,7 @@ export function useStudies({ owner }: UseStudiesOptions) {
       handleCloseDeleteStudyModal();
       await fetchStudies();
     } catch (err: any) {
-      setError(err.response?.data?.message || "Error al eliminar Estudio");
+      setError(err.response?.data?.message || "studies.deleteError");
     } finally {
       setIsDeletingStudy(false);
     }

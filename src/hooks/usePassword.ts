@@ -1,10 +1,12 @@
 import { useState } from "react";
 import { updatePasswordRequest } from "../api/authApi";
 import { toast } from "react-toastify";
+import { useTranslation } from "../i18n/I18nProvider";
 
 export const usePassword = (email: string, isAdmin: boolean) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [loading, setLoading] = useState(false);
+  const { t } = useTranslation();
 
   const handleUpdatePassword = async (data: { currentPassword?: string; newPassword: string }) => {
     setLoading(true);
@@ -15,9 +17,9 @@ export const usePassword = (email: string, isAdmin: boolean) => {
         newPassword: data.newPassword
       });
       setIsModalOpen(false);
-      toast.success("Contraseña actualizada")
+      toast.success(t("passwordModal.updated"));
     } catch (err: any) {
-     toast.error("Error actualizar contraseña");
+      toast.error(t("passwordModal.error"));
     } finally {
       setLoading(false);
     }

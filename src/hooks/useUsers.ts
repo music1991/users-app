@@ -18,7 +18,7 @@ export function useUsers() {
       const data = await getUsers();
       setUsers(data);
     } catch (err: any) {
-      setError(err.response?.data?.message || "Error al cargar Usuarios");
+      setError(err.response?.data?.message || "users.loadError");
     } finally {
       setLoading(false);
     }
@@ -53,7 +53,7 @@ export function useUsers() {
       handleCloseDeleteModal();
       await fetchUsers();
     } catch (err: any) {
-      setError(err.response?.data?.message || "Error al borrar Usuario");
+      setError(err.response?.data?.message || "users.deleteError");
     } finally {
       setIsDeleting(false);
     }

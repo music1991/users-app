@@ -11,12 +11,7 @@ import {
   GeneratedAvatar,
   generateAvatars,
 } from "../lib/avatarGenerator";
-
-const STYLE_LABELS: Record<AvatarStyle, string> = {
-  avataaars: "Caricatura",
-  "pixel-art": "Pixel",
-  bottts: "Robot",
-};
+import { useTranslation } from "../../../i18n/I18nProvider";
 
 const GALLERY_SIZE = 12;
 
@@ -29,6 +24,7 @@ interface AvatarEditorProps {
 }
 
 function AvatarEditor({ email, isOpen, onClose }: AvatarEditorProps) {
+  const { t } = useTranslation();
   const current = useAvatar(email);
   const [draft, setDraft] = useState<string | null>(current);
   const [mode, setMode] = useState<Mode>("menu");
@@ -85,7 +81,7 @@ function AvatarEditor({ email, isOpen, onClose }: AvatarEditorProps) {
           await videoRef.current.play();
         }
       } catch {
-        toast.error("No se pudo acceder a la cámara");
+        toast.error(t("avatar.cameraError"));
         setMode("menu");
       }
     };
@@ -96,7 +92,7 @@ function AvatarEditor({ email, isOpen, onClose }: AvatarEditorProps) {
       streamRef.current?.getTracks().forEach((track) => track.stop());
       streamRef.current = null;
     };
-  }, [mode]);
+  }, [mode, t]);
 
   if (!isOpen) return null;
 
@@ -112,7 +108,7 @@ function AvatarEditor({ email, isOpen, onClose }: AvatarEditorProps) {
     event.target.value = "";
     if (!file) return;
     if (!file.type.startsWith("image/")) {
-      toast.error("Seleccioná un archivo de imagen");
+      toast.error(t("avatar.invalidFile"));
       return;
     }
     const reader = new FileReader();
@@ -136,7 +132,7 @@ function AvatarEditor({ email, isOpen, onClose }: AvatarEditorProps) {
       setDraft(await cropImage(photo, area));
       setMode("menu");
     } catch {
-      toast.error("No se pudo recortar la imagen");
+      toast.error(t("avatar.cropError"));
     }
   };
 
@@ -144,17 +140,17 @@ function AvatarEditor({ email, isOpen, onClose }: AvatarEditorProps) {
     try {
       if (draft) avatarStore.save(email, draft);
       else avatarStore.remove(email);
-      toast.success("Foto de perfil actualizada");
+      toast.success(t("avatar.saved"));
       onClose();
     } catch {
       // localStorage lleno o bloqueado (por ejemplo, navegacion privada).
-      toast.error("No se pudo guardar la foto en este navegador");
+      toast.error(t("avatar.saveError"));
     }
   };
 
   const remove = () => {
     avatarStore.remove(email);
-    toast.info("Foto de perfil eliminada");
+    toast.info(t("avatar.removed"));
     onClose();
   };
 
@@ -176,11 +172,11 @@ function AvatarEditor({ email, isOpen, onClose }: AvatarEditorProps) {
       >
         <div className="flex items-center justify-between mb-5">
           <h3 id="avatar-editor-title" className="text-xl font-bold text-gray-800">
-            Foto de perfil
+            {t("avatar.title")}
           </h3>
           <button
             onClick={onClose}
-            aria-label="Cerrar"
+            aria-label={t("common.close")}
             className="p-2 rounded-lg text-gray-500 hover:bg-gray-100"
           >
             <X size={20} />
@@ -195,13 +191,13 @@ function AvatarEditor({ email, isOpen, onClose }: AvatarEditorProps) {
 
             <div className="grid gap-2">
               <button className={optionButton} onClick={() => fileInputRef.current?.click()}>
-                <ImageUp size={18} /> Subir foto
+                <ImageUp size={18} /> {t("avatar.upload")}
               </button>
               <button className={optionButton} onClick={() => setMode("camera")}>
-                <Camera size={18} /> Tomar foto
+                <Camera size={18} /> {t("avatar.takePhoto")}
               </button>
               <button className={optionButton} onClick={() => setMode("gallery")}>
-                <Smile size={18} /> Elegir avatar
+                <Smile size={18} /> {t("avatar.choose")}
               </button>
             </div>
 
@@ -211,21 +207,21 @@ function AvatarEditor({ email, isOpen, onClose }: AvatarEditorProps) {
                 disabled={!current}
                 className="flex items-center gap-2 px-4 py-2 rounded-xl text-red-600 hover:bg-red-50 transition disabled:opacity-40"
               >
-                <Trash2 size={16} /> Quitar foto
+                <Trash2 size={16} /> {t("avatar.remove")}
               </button>
               <div className="flex gap-3">
                 <button
                   onClick={onClose}
                   className="px-4 py-2 rounded-xl bg-gray-200 text-gray-800 hover:bg-gray-300 transition"
                 >
-                  Cancelar
+                  {t("common.cancel")}
                 </button>
                 <button
                   onClick={save}
                   disabled={draft === current}
                   className="flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 text-white hover:bg-blue-700 transition disabled:opacity-50"
                 >
-                  <Check size={16} /> Guardar
+                  <Check size={16} /> {t("common.save")}
                 </button>
               </div>
             </div>
@@ -246,14 +242,14 @@ function AvatarEditor({ email, isOpen, onClose }: AvatarEditorProps) {
                       : "bg-gray-100 text-gray-700 hover:bg-gray-200"
                   }`}
                 >
-                  {STYLE_LABELS[option]}
+                  {t(`avatar.style.${option}`)}
                 </button>
               ))}
               <button
                 onClick={() => setGallery(generateAvatars(style, GALLERY_SIZE))}
                 className="ml-auto flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm text-gray-600 hover:bg-gray-100"
               >
-                <RefreshCw size={14} /> Generar otros
+                <RefreshCw size={14} /> {t("avatar.regenerate")}
               </button>
             </div>
 
@@ -261,7 +257,7 @@ function AvatarEditor({ email, isOpen, onClose }: AvatarEditorProps) {
               {gallery.map((avatar, index) => (
                 <button
                   key={avatar.seed}
-                  aria-label={`Avatar generado ${index + 1}`}
+                  aria-label={t("avatar.generated", { n: index + 1 })}
                   onClick={() => {
                     setDraft(avatar.dataUri);
                     setMode("menu");
@@ -274,7 +270,7 @@ function AvatarEditor({ email, isOpen, onClose }: AvatarEditorProps) {
             </div>
 
             <button onClick={() => setMode("menu")} className="text-sm text-gray-600 hover:underline">
-              Volver
+              {t("common.back")}
             </button>
           </div>
         )}
@@ -296,14 +292,14 @@ function AvatarEditor({ email, isOpen, onClose }: AvatarEditorProps) {
                 onClick={() => setMode("menu")}
                 className="px-4 py-2 rounded-xl bg-gray-200 text-gray-800 hover:bg-gray-300 transition"
               >
-                Volver
+                {t("common.back")}
               </button>
               <button
                 onClick={capture}
                 disabled={!cameraReady}
                 className="flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 text-white hover:bg-blue-700 transition disabled:opacity-50"
               >
-                <Camera size={16} /> Capturar
+                <Camera size={16} /> {t("avatar.capture")}
               </button>
             </div>
           </div>
@@ -325,7 +321,7 @@ function AvatarEditor({ email, isOpen, onClose }: AvatarEditorProps) {
               />
             </div>
             <label className="flex items-center gap-3 text-sm text-gray-600">
-              Zoom
+              {t("avatar.zoom")}
               <input
                 type="range"
                 min={1}
@@ -341,13 +337,13 @@ function AvatarEditor({ email, isOpen, onClose }: AvatarEditorProps) {
                 onClick={() => setMode("menu")}
                 className="px-4 py-2 rounded-xl bg-gray-200 text-gray-800 hover:bg-gray-300 transition"
               >
-                Cancelar
+                {t("common.cancel")}
               </button>
               <button
                 onClick={applyCrop}
                 className="flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 text-white hover:bg-blue-700 transition"
               >
-                <Check size={16} /> Usar foto
+                <Check size={16} /> {t("avatar.usePhoto")}
               </button>
             </div>
           </div>

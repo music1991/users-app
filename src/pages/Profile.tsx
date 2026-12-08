@@ -19,9 +19,12 @@ import { Camera, Mail } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import UserAvatar from "../features/avatar/components/UserAvatar";
 import AvatarEditor from "../features/avatar/components/AvatarEditor";
+import { useRoleLabel, useTranslation } from "../i18n/I18nProvider";
 
 function Profile() {
   const { user: authUser } = useAuth();
+  const { t } = useTranslation();
+  const roleLabel = useRoleLabel();
   const owner: ResourceOwner = { type: OwnerType.Me };
   const addressesHydrated = useRef(false);
   const studiesHydrated = useRef(false);
@@ -104,14 +107,14 @@ function Profile() {
     <>
       <div className="bg-white rounded-2xl shadow-md p-6">
         <div className="flex justify-between items-center mb-6">
-          <h2 className="text-2xl font-bold text-gray-800">Mi Perfil</h2>
+          <h2 className="text-2xl font-bold text-gray-800">{t("profile.title")}</h2>
 
           {!profileLoading && !profileError && (
             <button
               onClick={handleOpenPasswordModal}
               className="text-sm font-semibold bg-gray-100 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-200 transition-colors"
             >
-              Cambiar Contraseña
+              {t("profile.changePassword")}
             </button>
           )}
         </div>
@@ -119,7 +122,7 @@ function Profile() {
         <StatusMessage
           loading={profileLoading}
           error={profileError}
-          loadingText="Cargando perfil..."
+          loadingText={t("profile.loading")}
         />
 
         {!profileLoading && !profileError && profile && (
@@ -133,14 +136,14 @@ function Profile() {
                   className="inline-flex items-center gap-2 px-3 py-1.5 border border-gray-300 rounded-lg text-xs font-semibold hover:bg-gray-50 transition text-gray-700"
                 >
                   <Camera size={14} />
-                  Cambiar foto
+                  {t("profile.changePhoto")}
                 </button>
               </div>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <UserSummaryCard
-                label="Correo"
+                label={t("fields.email")}
                 value={profile.email}
                 button={
                   <button
@@ -148,14 +151,14 @@ function Profile() {
                     className="flex items-center gap-2 px-3 py-1.5 border border-gray-300 rounded-lg text-xs font-semibold hover:bg-gray-50 transition text-gray-700"
                   >
                     <Mail size={14} />
-                    Editar
+                    {t("common.edit")}
                   </button>
                 }
               />
 
               <UserSummaryCard
-                label="Rol"
-                value={profile.role}
+                label={t("fields.role")}
+                value={roleLabel(profile.role)}
               />
             </div>
 
@@ -163,7 +166,7 @@ function Profile() {
               <StatusMessage
                 loading={addressLoading}
                 error={addressError}
-                loadingText="Cargando direcciones..."
+                loadingText={t("addresses.loading")}
               />
               {!addressLoading && !addressError && (
                 <AddressSection
@@ -180,7 +183,7 @@ function Profile() {
               <StatusMessage
                 loading={studiesLoading}
                 error={studiesError}
-                loadingText="Cargando estudios..."
+                loadingText={t("studies.loading")}
               />
               {!studiesLoading && !studiesError && (
                 <StudiesSection
@@ -238,14 +241,13 @@ function Profile() {
 
       <ConfirmModal
         isOpen={isDeleteStudyModalOpen}
-        title="Eliminar estudio"
+        title={t("studies.deleteTitle")}
         message={
           studyToDelete
-            ? `¿Estás seguro que quieres eliminar "${studyToDelete.title}"?`
-            : "¿Estás seguro que quieres eliminar este estudio?"
+            ? t("common.confirmDeleteNamed", { name: studyToDelete.title })
+            : t("studies.deleteConfirm")
         }
-        confirmText="Eliminar"
-        cancelText="Cancelar"
+        confirmText={t("common.delete")}
         onClose={handleCloseDeleteStudyModal}
         onConfirm={handleConfirmDeleteStudy}
         isLoading={isDeletingStudy}
@@ -253,10 +255,9 @@ function Profile() {
 
       <ConfirmModal
         isOpen={isDeleteAddressModalOpen}
-        title="Eliminar Dirección"
-        message="¿Está seguro que quiere eliminar esta dirección?"
-        confirmText="Eliminar"
-        cancelText="Cancelar"
+        title={t("addresses.deleteTitle")}
+        message={t("addresses.deleteConfirm")}
+        confirmText={t("common.delete")}
         onClose={handleCloseDeleteAddressModal}
         onConfirm={handleConfirmDeleteAddress}
         isLoading={isDeletingAddress}

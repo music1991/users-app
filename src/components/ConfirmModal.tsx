@@ -1,3 +1,5 @@
+import { useTranslation } from "../i18n/I18nProvider";
+
 type ConfirmModalProps = {
   isOpen: boolean;
   title?: string;
@@ -14,11 +16,12 @@ function ConfirmModal({
   title = "",
   message,
   confirmText = "",
-  cancelText = "Cancelar",
+  cancelText,
   onConfirm,
   onClose,
   isLoading = false,
 }: ConfirmModalProps) {
+  const { t } = useTranslation();
   if (!isOpen) return null;
 
   return (
@@ -33,7 +36,7 @@ function ConfirmModal({
             disabled={isLoading}
             className="px-4 py-2 rounded-xl bg-gray-200 text-gray-800 hover:bg-gray-300 transition disabled:opacity-50"
           >
-            {cancelText}
+            {cancelText ?? t("common.cancel")}
           </button>
 
           <button

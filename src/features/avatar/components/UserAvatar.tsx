@@ -1,4 +1,5 @@
 import { useAvatar } from "../useAvatar";
+import { useTranslation } from "../../../i18n/I18nProvider";
 
 const SIZES = {
   sm: "w-9 h-9 text-sm",
@@ -31,8 +32,9 @@ interface UserAvatarProps {
 
 function UserAvatar({ email, size = "md", src, className = "" }: UserAvatarProps) {
   const stored = useAvatar(email);
+  const { t } = useTranslation();
   const image = src === undefined ? stored : src;
-  const label = `Avatar de ${email}`;
+  const label = t("avatar.alt", { email });
   const base = `${SIZES[size]} rounded-full shrink-0 ring-2 ring-white shadow-sm ${className}`;
 
   if (image) {
