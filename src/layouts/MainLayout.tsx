@@ -3,6 +3,7 @@ import Navbar from "../components/Navbar";
 import ConfirmModal from "../components/ConfirmModal";
 import { useSessionTimeout } from "../hooks/useSessionTimeout";
 import { ToastContainer } from 'react-toastify';
+import { useTranslation } from "../i18n/I18nProvider";
 
 function MainLayout() {
   const { 
@@ -11,6 +12,7 @@ function MainLayout() {
     handleContinueSession, 
     handleManualLogout 
   } = useSessionTimeout();
+  const { t } = useTranslation();
 
   return (
     <div className="min-h-screen bg-gray-100">
@@ -23,10 +25,10 @@ function MainLayout() {
 
       <ConfirmModal
         isOpen={showWarning}
-        title="Tu sesión va a expirar"
-        message="¿Deseas continuar conectado o prefieres cerrar la sesión?"
-        confirmText="Continuar"
-        cancelText="Cerrar sesión"
+        title={t("session.expiringTitle")}
+        message={t("session.expiringMessage")}
+        confirmText={t("session.continue")}
+        cancelText={t("nav.logout")}
         onClose={handleManualLogout}
         onConfirm={handleContinueSession}
         isLoading={isRefreshing}

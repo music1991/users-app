@@ -6,9 +6,12 @@ import { useState } from "react";
 import ConfirmModal from "./ConfirmModal";
 import { toast } from "react-toastify";
 import UserAvatar from "../features/avatar/components/UserAvatar";
+import { useTranslation } from "../i18n/I18nProvider";
+import LanguageSelector from "../i18n/LanguageSelector";
 
 function Navbar() {
   const { user, logout } = useAuth();
+  const { t } = useTranslation();
 
   const [isLogoutModalOpen, setIsLogoutModalOpen] = useState(false);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
@@ -18,7 +21,7 @@ function Navbar() {
       setIsLoggingOut(true);
       await logout();
     } catch (error) {
-      toast.error("Error al cerrar sesión");
+      toast.error(t("nav.logoutError"));
       console.error(error);
     } finally {
       setIsLoggingOut(false);
@@ -31,14 +34,15 @@ function Navbar() {
         <div className="flex items-center gap-3 min-w-0">
           {user && <UserAvatar email={user.email} size="md" />}
           <div className="min-w-0">
-            <h1 className="text-xl font-bold text-gray-800">Usuarios App</h1>
+            <h1 className="text-xl font-bold text-gray-800">{t("nav.appName")}</h1>
             <p className="text-sm text-gray-500 truncate">
-              {user?.email} - {user?.role}
+              {user?.email} - {user ? t(`roles.${user.role}`) : ""}
             </p>
           </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
+          <LanguageSelector />
         
                {user?.role === UserRole.Admin && (
                 <>
@@ -46,7 +50,7 @@ function Navbar() {
             to="/profile"
             className="px-4 py-2 rounded-xl text-black hover:bg-gray-200 transition"
           >
-            Perfil
+            {t("nav.profile")}
           </Link>
 
    
@@ -54,14 +58,15 @@ function Navbar() {
               to="/users"
               className="px-4 py-2 rounded-xl text-black hover:bg-gray-200 transition"
             >
-              Usuarios
+              {t("nav.users")}
             </Link>
             </>
           )}
 
           <button
             onClick={() => setIsLogoutModalOpen(true)}
-            title="Cerrar sesión"
+            title={t("nav.logout")}
+            aria-label={t("nav.logout")}
             className="p-2.5 rounded-xl bg-red-50 text-red-600 hover:bg-red-600 hover:text-white transition-all duration-200 shadow-sm flex items-center justify-center"
           >
             <LogOut size={20} strokeWidth={2.5} />
@@ -71,9 +76,9 @@ function Navbar() {
 
       <ConfirmModal
         isOpen={isLogoutModalOpen}
-        title="Cerrar Sesión"
-        message="¿Estás seguro de que deseas salir de la aplicación?"
-        confirmText="Aceptar"
+        title={t("nav.logout")}
+        message={t("nav.logoutConfirm")}
+        confirmText={t("common.accept")}
         onClose={() => setIsLogoutModalOpen(false)}
         onConfirm={handleConfirmLogout}
         isLoading={isLoggingOut}
