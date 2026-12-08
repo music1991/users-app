@@ -3,3 +3,7 @@
 // expect(element).toHaveTextContent(/react/i)
 // learn more: https://github.com/testing-library/jest-dom
 import '@testing-library/jest-dom';
+import { TextDecoder, TextEncoder } from "util";
+
+// react-router 7 usa TextEncoder, que el jsdom de Jest 27 no trae.
+Object.assign(global, { TextEncoder, TextDecoder });
