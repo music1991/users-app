@@ -15,14 +15,17 @@ import { usePassword } from "../hooks/usePassword";
 import { useUserUpdate } from "../hooks/useUserUpdate";
 import { OwnerType, ResourceOwner } from "../types/auth";
 import { UserRole } from "../types/user";
-import { Mail } from "lucide-react";
-import { useEffect, useRef } from "react";
+import { Camera, Mail } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import UserAvatar from "../features/avatar/components/UserAvatar";
+import AvatarEditor from "../features/avatar/components/AvatarEditor";
 
 function Profile() {
   const { user: authUser } = useAuth();
   const owner: ResourceOwner = { type: OwnerType.Me };
   const addressesHydrated = useRef(false);
   const studiesHydrated = useRef(false);
+  const [isAvatarEditorOpen, setIsAvatarEditorOpen] = useState(false);
 
   const {
     profile,
@@ -37,7 +40,7 @@ function Profile() {
     isEmailModalOpen,
     handleOpenEmailModal,
     handleCloseEmailModal,
-  } = useUserUpdate(profile?.id, updateProfileField);
+  } = useUserUpdate(profile?.id, updateProfileField, profile?.email);
 
   const {
     isPasswordModalOpen,
@@ -121,6 +124,20 @@ function Profile() {
 
         {!profileLoading && !profileError && profile && (
           <div className="space-y-10">
+            <div className="flex flex-col sm:flex-row items-center gap-5">
+              <UserAvatar email={profile.email} size="lg" />
+              <div className="text-center sm:text-left space-y-2 min-w-0">
+                <p className="text-lg font-semibold text-gray-800 truncate">{profile.email}</p>
+                <button
+                  onClick={() => setIsAvatarEditorOpen(true)}
+                  className="inline-flex items-center gap-2 px-3 py-1.5 border border-gray-300 rounded-lg text-xs font-semibold hover:bg-gray-50 transition text-gray-700"
+                >
+                  <Camera size={14} />
+                  Cambiar foto
+                </button>
+              </div>
+            </div>
+
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <UserSummaryCard
                 label="Correo"
@@ -178,6 +195,14 @@ function Profile() {
           </div>
         )}
       </div>
+
+      {profile && (
+        <AvatarEditor
+          email={profile.email}
+          isOpen={isAvatarEditorOpen}
+          onClose={() => setIsAvatarEditorOpen(false)}
+        />
+      )}
 
       <EmailModal
         isOpen={isEmailModalOpen}

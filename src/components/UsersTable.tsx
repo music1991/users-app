@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { User, UserRole } from "../types/user";
 import { Eye, Trash2 } from "lucide-react";
+import UserAvatar from "../features/avatar/components/UserAvatar";
 
 interface UsersTableProps {
   users: User[];
@@ -24,7 +25,12 @@ function UsersTable({ users, onDelete }: UsersTableProps) {
         <tbody className="divide-y divide-gray-100">
           {users.map((user) => (
             <tr key={user.id} className="hover:bg-gray-50/50 transition-colors">
-              <td className="p-4 text-gray-700 font-medium">{user.email}</td>
+              <td className="p-4 text-gray-700 font-medium">
+                <div className="flex items-center gap-3 min-w-0">
+                  <UserAvatar email={user.email} size="sm" />
+                  <span className="truncate">{user.email}</span>
+                </div>
+              </td>
 
               <td className="p-4">
                 <span
