@@ -47,13 +47,21 @@ function AvatarEditor({ email, isOpen, onClose }: AvatarEditorProps) {
   const [cameraReady, setCameraReady] = useState(false);
 
   useEffect(() => {
-    if (isOpen) {
-      setDraft(current);
-      setMode("menu");
-    }
-    // Solo al abrir: mientras se edita, el borrador manda.
+    // Al abrir se parte de la foto guardada; al cerrar se vuelve al menu,
+    // lo que tambien apaga la camara si estaba encendida.
+    setMode("menu");
+    if (isOpen) setDraft(current);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [isOpen, onClose]);
 
   useEffect(() => {
     if (mode === "gallery") setGallery(generateAvatars(style, GALLERY_SIZE));
@@ -133,10 +141,15 @@ function AvatarEditor({ email, isOpen, onClose }: AvatarEditorProps) {
   };
 
   const save = () => {
-    if (draft) avatarStore.save(email, draft);
-    else avatarStore.remove(email);
-    toast.success("Foto de perfil actualizada");
-    onClose();
+    try {
+      if (draft) avatarStore.save(email, draft);
+      else avatarStore.remove(email);
+      toast.success("Foto de perfil actualizada");
+      onClose();
+    } catch {
+      // localStorage lleno o bloqueado (por ejemplo, navegacion privada).
+      toast.error("No se pudo guardar la foto en este navegador");
+    }
   };
 
   const remove = () => {
@@ -149,7 +162,12 @@ function AvatarEditor({ email, isOpen, onClose }: AvatarEditorProps) {
     "flex items-center gap-3 w-full px-4 py-3 rounded-xl border border-gray-200 text-gray-700 font-medium hover:bg-gray-50 transition";
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4"
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+    >
       <div
         role="dialog"
         aria-modal="true"
