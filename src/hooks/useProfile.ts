@@ -31,7 +31,7 @@ export function useProfile({ owner }: UseProfileOptions) {
 
       setProfile(data);
     } catch (err: any) {
-      setError(err.response?.data?.message || "Error al cargar el Perfil");
+      setError(err.response?.data?.message || "profile.loadError");
     } finally {
       setLoading(false);
     }

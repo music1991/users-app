@@ -3,6 +3,7 @@ import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { Address, CreateAddressRequest } from "../types/address";
 import { addressSchema } from "../utils/validationSchemas";
+import { useErrorText, useTranslation } from "../i18n/I18nProvider";
 
 interface AddressModalProps {
   isOpen: boolean;
@@ -19,6 +20,8 @@ function AddressModal({
   onSave,
   addressToEdit,
 }: AddressModalProps) {
+  const errorText = useErrorText();
+  const { t } = useTranslation();
   const {
     register,
     handleSubmit,
@@ -62,10 +65,11 @@ function AddressModal({
       <div className="w-full max-w-lg bg-white rounded-2xl shadow-xl p-6">
         <div className="flex items-center justify-between mb-6">
           <h3 className="text-xl font-bold text-gray-800">
-            {addressToEdit ? "Editar Dirección" : "Agregar Dirección"}
+            {addressToEdit ? t("addresses.edit") : t("addresses.add")}
           </h3>
           <button
             onClick={onClose}
+            aria-label={t("common.close")}
             className="text-gray-500 hover:text-gray-700 text-xl"
           >
             ×
@@ -75,7 +79,7 @@ function AddressModal({
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
-              Calle / Número
+              {t("addresses.streetLabel")}
             </label>
             <input
               {...register("street")}
@@ -83,16 +87,16 @@ function AddressModal({
               className={`w-full rounded-xl border ${
                 errors.street ? "border-red-500" : "border-gray-300"
               } px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500`}
-              placeholder="Nombre de la Calle / Número"
+              placeholder={t("addresses.streetPlaceholder")}
             />
             {errors.street && (
-              <p className="text-red-500 text-xs mt-1">{errors.street.message}</p>
+              <p className="text-red-500 text-xs mt-1">{errorText(errors.street.message)}</p>
             )}
           </div>
 
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
-              Ciudad
+              {t("fields.city")}
             </label>
             <input
               {...register("city")}
@@ -100,16 +104,16 @@ function AddressModal({
               className={`w-full rounded-xl border ${
                 errors.city ? "border-red-500" : "border-gray-300"
               } px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500`}
-              placeholder="Nombre de la Ciudad"
+              placeholder={t("addresses.cityPlaceholder")}
             />
             {errors.city && (
-              <p className="text-red-500 text-xs mt-1">{errors.city.message}</p>
+              <p className="text-red-500 text-xs mt-1">{errorText(errors.city.message)}</p>
             )}
           </div>
 
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
-              País
+              {t("fields.country")}
             </label>
             <input
               {...register("country")}
@@ -117,10 +121,10 @@ function AddressModal({
               className={`w-full rounded-xl border ${
                 errors.country ? "border-red-500" : "border-gray-300"
               } px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500`}
-              placeholder="Nombre del País"
+              placeholder={t("addresses.countryPlaceholder")}
             />
             {errors.country && (
-              <p className="text-red-500 text-xs mt-1">{errors.country.message}</p>
+              <p className="text-red-500 text-xs mt-1">{errorText(errors.country.message)}</p>
             )}
           </div>
 
@@ -130,7 +134,7 @@ function AddressModal({
               onClick={onClose}
               className="w-full sm:w-auto px-4 py-3 rounded-xl border border-gray-300 text-gray-700 hover:bg-gray-50"
             >
-              Cancelar
+              {t("common.cancel")}
             </button>
 
             <button
@@ -139,10 +143,10 @@ function AddressModal({
               className="w-full sm:w-auto px-4 py-3 rounded-xl bg-blue-600 text-white hover:bg-blue-700 disabled:opacity-50"
             >
               {isSubmitting
-                ? "Guardando..."
+                ? t("common.saving")
                 : addressToEdit
-                ? "Actualizar"
-                : "Guardar"}
+                ? t("common.update")
+                : t("common.save")}
             </button>
           </div>
         </form>
