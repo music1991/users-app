@@ -1,6 +1,7 @@
 import { Pencil, Trash2 } from "lucide-react";
 import { Study } from "../types/study";
 import { formatToDate } from "../utils/date";
+import { useTranslation } from "../i18n/I18nProvider";
 
 type StudyItemCardProps = {
   study: Study;
@@ -15,6 +16,7 @@ function StudyItemCard({
   onDelete,
   readOnly = false,
 }: StudyItemCardProps) {
+  const { t } = useTranslation();
   return (
     <div className="border rounded-xl p-4 flex flex-col md:flex-row md:items-center md:justify-between gap-4 min-w-0">
       <div className="min-w-0 flex-1">
@@ -31,7 +33,7 @@ function StudyItemCard({
           {study.institution}
         </p>
         <p className="text-sm text-gray-500 mt-1">
-          Finalización: {formatToDate(study.completionDate)}
+          {t("studies.completedOn", { date: formatToDate(study.completionDate) })}
         </p>
       </div>
 
@@ -39,6 +41,7 @@ function StudyItemCard({
         <div className="flex flex-row md:flex-row gap-2 shrink-0 ml-auto md:ml-0">
           <button
             onClick={() => onEdit?.(study.id)}
+            aria-label={t("common.edit")}
             className="p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition"
           >
             <Pencil size={20} strokeWidth={2} />
@@ -46,7 +49,8 @@ function StudyItemCard({
           <button
             onClick={() => onDelete?.(study.id)}
             className="p-2 text-red-600 hover:bg-red-50 rounded-lg transition"
-            title="Eliminar"
+            title={t("common.delete")}
+            aria-label={t("common.delete")}
           >
             <Trash2 size={18} />
           </button>

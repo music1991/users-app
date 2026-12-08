@@ -20,10 +20,12 @@ import { OwnerType, ResourceOwner } from "../types/auth";
 import { UserRole } from "../types/user";
 import { useUserUpdate } from "../hooks/useUserUpdate";
 import UserAvatar from "../features/avatar/components/UserAvatar";
+import { useTranslation } from "../i18n/I18nProvider";
 
 function UserDetail() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const { user: sessionUser } = useAuth();
   const addressesHydrated = useRef(false);
   const studiesHydrated = useRef(false);
@@ -122,6 +124,7 @@ function UserDetail() {
     <div className="bg-white rounded-2xl shadow-md p-6">
       <button
         onClick={() => navigate("/users")}
+        aria-label={t("common.back")}
         className="flex items-center gap-2 px-4 py-2 rounded-xl bg-gray-100 text-gray-800 hover:bg-gray-200 transition text-sm font-semibold mb-6"
       >
         <ArrowLeft size={18} strokeWidth={2.5} />
@@ -131,18 +134,18 @@ function UserDetail() {
         <div className="mb-8 flex items-center gap-4">
           {profile && <UserAvatar email={profile.email} size="lg" />}
           <div>
-            <h2 className="text-2xl font-bold text-gray-800">Detalles del Usuario</h2>
-            <p className="text-sm text-gray-500">Información completa del usuario seleccionado</p>
+            <h2 className="text-2xl font-bold text-gray-800">{t("userDetail.title")}</h2>
+            <p className="text-sm text-gray-500">{t("userDetail.subtitle")}</p>
           </div>
         </div>
 
-        <StatusMessage loading={profileLoading} error={profileError} loadingText="Cargando detalles..." />
+        <StatusMessage loading={profileLoading} error={profileError} loadingText={t("userDetail.loading")} />
 
         {!profileLoading && !profileError && profile && (
           <div className="space-y-10">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <UserSummaryCard
-                label="Correo"
+                label={t("fields.email")}
                 value={profile.email}
                 button={
                   <button
@@ -150,27 +153,27 @@ function UserDetail() {
                     className="flex items-center gap-2 px-3 py-1.5 border border-gray-300 rounded-lg text-xs font-semibold hover:bg-gray-50 transition text-gray-700"
                   >
                     <Mail size={14} />
-                    Editar
+                    {t("common.edit")}
                   </button>
                 }
               />
 
               <UserSummaryCard
-                label="Rol"
-                value={profile.role}
+                label={t("fields.role")}
+                value={t(`roles.${profile.role}`)}
                 button={
                   <button
                     onClick={handleOpenRoleModal}
                     className="flex items-center gap-2 px-3 py-1.5 border border-gray-300 rounded-lg text-xs font-semibold hover:bg-gray-50 transition text-gray-700"
                   >
                     <UserCog size={14} />
-                    Editar
+                    {t("common.edit")}
                   </button>
                 }
               />
 
               <UserSummaryCard
-                label="Contraseña"
+                label={t("fields.password")}
                 value="••••••••"
                 button={
                   <button
@@ -178,18 +181,18 @@ function UserDetail() {
                     className="flex items-center gap-2 px-3 py-1.5 border border-gray-300 rounded-lg text-xs font-semibold hover:bg-gray-50 transition text-gray-700"
                   >
                     <RefreshCw size={14} />
-                    Restablecer
+                    {t("userDetail.resetPassword")}
                   </button>
                 }
               />
             </div>
 
             <div className="space-y-4">
-              <StatusMessage loading={addressLoading} error={addressError} loadingText="Cargando direcciones..." />
+              <StatusMessage loading={addressLoading} error={addressError} loadingText={t("addresses.loading")} />
               {!addressLoading && !addressError && (
                 <AddressSection
                   addresses={addresses}
-                  subtitle="Direcciones registradas del usuario"
+                  subtitle={t("addresses.userSubtitle")}
                   onAdd={() => handleOpenAddressModal()}
                   onEdit={(address) => handleOpenAddressModal(address)}
                   onDelete={(id) => handleDeleteAddress(id)}
@@ -198,11 +201,11 @@ function UserDetail() {
             </div>
 
             <div className="space-y-4">
-              <StatusMessage loading={studiesLoading} error={studiesError} loadingText="Cargando estudios..." />
+              <StatusMessage loading={studiesLoading} error={studiesError} loadingText={t("studies.loading")} />
               {!studiesLoading && !studiesError && (
                 <StudiesSection
                   studies={studies}
-                  subtitle="Estudios académicos del usuario"
+                  subtitle={t("studies.userSubtitle")}
                   onAdd={handleAddStudy}
                   onEdit={handleEditStudy}
                   onDelete={handleDeleteStudy}
@@ -256,9 +259,9 @@ function UserDetail() {
 
       <ConfirmModal
         isOpen={isDeleteStudyModalOpen}
-        title="Eliminar estudio"
-        message={studyToDelete ? `¿Eliminar "${studyToDelete.title}"?` : "¿Eliminar estudio?"}
-        confirmText="Eliminar"
+        title={t("studies.deleteTitle")}
+        message={studyToDelete ? t("common.confirmDeleteNamed", { name: studyToDelete.title }) : t("studies.deleteConfirm")}
+        confirmText={t("common.delete")}
         onClose={handleCloseDeleteStudyModal}
         onConfirm={handleConfirmDeleteStudy}
         isLoading={isDeletingStudy}
@@ -266,9 +269,9 @@ function UserDetail() {
 
       <ConfirmModal
         isOpen={isDeleteAddressModalOpen}
-        title="Eliminar Dirección"
-        message={addressToDelete ? `¿Eliminar "${addressToDelete.street}"?` : "¿Eliminar dirección?"}
-        confirmText="Eliminar"
+        title={t("addresses.deleteTitle")}
+        message={addressToDelete ? t("common.confirmDeleteNamed", { name: addressToDelete.street }) : t("addresses.deleteConfirm")}
+        confirmText={t("common.delete")}
         onClose={handleCloseDeleteAddressModal}
         onConfirm={handleConfirmDeleteAddress}
         isLoading={isDeletingAddress}

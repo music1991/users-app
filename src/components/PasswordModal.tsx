@@ -2,7 +2,7 @@ import React, { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { passwordUpdateSchema } from "../utils/validationSchemas";
-import { useErrorText } from "../i18n/I18nProvider";
+import { useErrorText, useTranslation } from "../i18n/I18nProvider";
 
 interface PasswordModalProps {
   isOpen: boolean;
@@ -23,6 +23,7 @@ const PasswordModal: React.FC<PasswordModalProps> = ({
 }) => {
   const needsCurrent = isOwnProfile || !isAdmin;
   const errorText = useErrorText();
+  const { t } = useTranslation();
 
   const {
     register,
@@ -52,14 +53,14 @@ const PasswordModal: React.FC<PasswordModalProps> = ({
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4 animate-in fade-in duration-200">
       <div className="bg-white rounded-2xl shadow-xl w-full max-w-md overflow-hidden animate-in zoom-in-95 duration-200">
         <div className="px-6 py-4 border-b border-gray-100">
-          <h3 className="text-xl font-bold text-gray-800">Actualizar Contraseña</h3>
+          <h3 className="text-xl font-bold text-gray-800">{t("passwordModal.title")}</h3>
         </div>
 
         <form onSubmit={handleSubmit(onSubmit)} className="p-6 space-y-4">
           {needsCurrent && (
             <div>
               <label className="block text-sm font-semibold text-gray-700 mb-1">
-                Contraseña Actual
+                {t("passwordModal.current")}
               </label>
               <input
                 {...register("currentPassword")}
@@ -78,7 +79,7 @@ const PasswordModal: React.FC<PasswordModalProps> = ({
 
           <div>
             <label className="block text-sm font-semibold text-gray-700 mb-1">
-              Nueva Contraseña
+              {t("passwordModal.new")}
             </label>
             <input
               {...register("newPassword")}
@@ -96,7 +97,7 @@ const PasswordModal: React.FC<PasswordModalProps> = ({
 
           <div>
             <label className="block text-sm font-semibold text-gray-700 mb-1">
-              Confirmar Nueva Contraseña
+              {t("passwordModal.confirm")}
             </label>
             <input
               {...register("confirmPassword")}
@@ -119,7 +120,7 @@ const PasswordModal: React.FC<PasswordModalProps> = ({
               className="px-6 py-2 text-sm font-bold text-gray-600 bg-gray-100 hover:bg-gray-200 rounded-xl transition-colors"
               disabled={isLoading}
             >
-              Cancelar
+              {t("common.cancel")}
             </button>
             <button
               type="submit"
@@ -129,10 +130,10 @@ const PasswordModal: React.FC<PasswordModalProps> = ({
               {isLoading ? (
                 <>
                   <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                  <span>Guardando</span>
+                  <span>{t("common.saving")}</span>
                 </>
               ) : (
-                "Actualizar"
+                t("common.update")
               )}
             </button>
           </div>
