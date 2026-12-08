@@ -32,15 +32,15 @@ export const en: Dictionary = {
 
   "login.title": "Sign in",
   "login.subtitle": "Enter your credentials",
-  "login.submit": "Log in",
-  "login.submitting": "Logging in...",
+  "login.submit": "Sign in",
+  "login.submitting": "Signing in...",
   "login.error": "Could not sign in",
   "login.noAccount": "Don't have an account?",
   "login.registerLink": "Sign up",
 
   "register.title": "Create account",
   "register.subtitle": "Fill in your details to sign up",
-  "register.submit": "Sign me up",
+  "register.submit": "Sign up",
   "register.submitting": "Signing up...",
   "register.success": "User registered successfully",
   "register.error": "Could not register the user",
@@ -57,6 +57,7 @@ export const en: Dictionary = {
   "session.expiringTitle": "Your session is about to expire",
   "session.expiringMessage": "Do you want to stay signed in or log out?",
   "session.continue": "Stay signed in",
+  "session.logout": "Log out",
   "session.expired": "Your session has expired",
 
   "profile.title": "My Profile",

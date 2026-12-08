@@ -20,12 +20,13 @@ import { OwnerType, ResourceOwner } from "../types/auth";
 import { UserRole } from "../types/user";
 import { useUserUpdate } from "../hooks/useUserUpdate";
 import UserAvatar from "../features/avatar/components/UserAvatar";
-import { useTranslation } from "../i18n/I18nProvider";
+import { useRoleLabel, useTranslation } from "../i18n/I18nProvider";
 
 function UserDetail() {
   const { id } = useParams();
   const navigate = useNavigate();
   const { t } = useTranslation();
+  const roleLabel = useRoleLabel();
   const { user: sessionUser } = useAuth();
   const addressesHydrated = useRef(false);
   const studiesHydrated = useRef(false);
@@ -160,7 +161,7 @@ function UserDetail() {
 
               <UserSummaryCard
                 label={t("fields.role")}
-                value={t(`roles.${profile.role}`)}
+                value={roleLabel(profile.role)}
                 button={
                   <button
                     onClick={handleOpenRoleModal}

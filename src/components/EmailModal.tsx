@@ -58,7 +58,7 @@ function EmailModal({ isOpen, onClose, onSave, currentEmail, isLoading }: EmailM
                   ? "border-red-500 focus:ring-red-100" 
                   : "border-gray-300 focus:ring-blue-500 focus:border-transparent"
               }`}
-              placeholder="user@mail.com"
+              placeholder={t("fields.emailPlaceholder")}
             />
             {errors.email && (
               <p className="text-red-500 text-xs mt-1 ml-1 font-medium">

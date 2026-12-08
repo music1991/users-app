@@ -22,7 +22,8 @@ export interface I18n {
 const isLanguage = (value: unknown): value is Language =>
   LANGUAGES.includes(value as Language);
 
-const isTranslationKey = (value: string): value is TranslationKey => value in es;
+export const isTranslationKey = (value: string): value is TranslationKey =>
+  Object.prototype.hasOwnProperty.call(es, value);
 
 const translate = (language: Language) => (key: TranslationKey, vars?: Vars) => {
   const text = DICTIONARIES[language][key] ?? key;
@@ -73,6 +74,15 @@ export function I18nProvider({ children }: { children: ReactNode }) {
 }
 
 export const useTranslation = () => useContext(I18nContext);
+
+/** Nombre del rol en el idioma actual; si la API manda un rol desconocido, se muestra tal cual. */
+export const useRoleLabel = () => {
+  const { t } = useTranslation();
+  return (role: string) => {
+    const key = `roles.${role}`;
+    return isTranslationKey(key) ? t(key) : role;
+  };
+};
 
 /**
  * Los esquemas de yup guardan claves de traducción como mensajes; este helper

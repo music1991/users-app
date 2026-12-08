@@ -28,7 +28,7 @@ function MainLayout() {
         title={t("session.expiringTitle")}
         message={t("session.expiringMessage")}
         confirmText={t("session.continue")}
-        cancelText={t("nav.logout")}
+        cancelText={t("session.logout")}
         onClose={handleManualLogout}
         onConfirm={handleContinueSession}
         isLoading={isRefreshing}

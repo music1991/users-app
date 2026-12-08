@@ -35,7 +35,7 @@ test("al elegir otro idioma, los textos del login cambian", () => {
 
   fireEvent.click(screen.getByRole("button", { name: "English" }));
   expect(screen.getByRole("heading", { name: "Sign in" })).toBeInTheDocument();
-  expect(screen.getByRole("button", { name: "Log in" })).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "Sign in" })).toBeInTheDocument();
 
   fireEvent.click(screen.getByRole("button", { name: "Deutsch" }));
   expect(screen.getByRole("heading", { name: "Anmelden" })).toBeInTheDocument();
@@ -56,7 +56,7 @@ test("los mensajes de validacion tambien se traducen", async () => {
   renderLogin();
   fireEvent.click(screen.getByRole("button", { name: "English" }));
 
-  fireEvent.click(screen.getByRole("button", { name: "Log in" }));
+  fireEvent.click(screen.getByRole("button", { name: "Sign in" }));
 
   expect((await screen.findAllByText("Required")).length).toBeGreaterThan(0);
 });

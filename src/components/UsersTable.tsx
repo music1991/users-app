@@ -2,7 +2,7 @@ import { useNavigate } from "react-router-dom";
 import { User, UserRole } from "../types/user";
 import { Eye, Trash2 } from "lucide-react";
 import UserAvatar from "../features/avatar/components/UserAvatar";
-import { useTranslation } from "../i18n/I18nProvider";
+import { useRoleLabel, useTranslation } from "../i18n/I18nProvider";
 
 interface UsersTableProps {
   users: User[];
@@ -12,6 +12,7 @@ interface UsersTableProps {
 function UsersTable({ users, onDelete }: UsersTableProps) {
   const navigate = useNavigate();
   const { t } = useTranslation();
+  const roleLabel = useRoleLabel();
 
   return (
     <div className="w-full overflow-x-auto rounded-xl border border-gray-200">
@@ -42,7 +43,7 @@ function UsersTable({ users, onDelete }: UsersTableProps) {
                       : "bg-blue-100 text-blue-700"
                   }`}
                 >
-                  {t(`roles.${user.role as UserRole}`)}
+                  {roleLabel(user.role)}
                 </span>
               </td>
 

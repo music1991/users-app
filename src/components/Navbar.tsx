@@ -6,12 +6,13 @@ import { useState } from "react";
 import ConfirmModal from "./ConfirmModal";
 import { toast } from "react-toastify";
 import UserAvatar from "../features/avatar/components/UserAvatar";
-import { useTranslation } from "../i18n/I18nProvider";
+import { useRoleLabel, useTranslation } from "../i18n/I18nProvider";
 import LanguageSelector from "../i18n/LanguageSelector";
 
 function Navbar() {
   const { user, logout } = useAuth();
   const { t } = useTranslation();
+  const roleLabel = useRoleLabel();
 
   const [isLogoutModalOpen, setIsLogoutModalOpen] = useState(false);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
@@ -36,7 +37,7 @@ function Navbar() {
           <div className="min-w-0">
             <h1 className="text-xl font-bold text-gray-800">{t("nav.appName")}</h1>
             <p className="text-sm text-gray-500 truncate">
-              {user?.email} - {user ? t(`roles.${user.role}`) : ""}
+              {user?.email} - {user ? roleLabel(user.role) : ""}
             </p>
           </div>
         </div>

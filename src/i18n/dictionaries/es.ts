@@ -56,6 +56,7 @@ export const es = {
   "session.expiringTitle": "Tu sesión va a expirar",
   "session.expiringMessage": "¿Deseas continuar conectado o prefieres cerrar la sesión?",
   "session.continue": "Continuar",
+  "session.logout": "Cerrar sesión",
   "session.expired": "Tu sesión expiró",
 
   "profile.title": "Mi Perfil",

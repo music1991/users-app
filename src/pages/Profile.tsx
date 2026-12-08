@@ -19,11 +19,12 @@ import { Camera, Mail } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import UserAvatar from "../features/avatar/components/UserAvatar";
 import AvatarEditor from "../features/avatar/components/AvatarEditor";
-import { useTranslation } from "../i18n/I18nProvider";
+import { useRoleLabel, useTranslation } from "../i18n/I18nProvider";
 
 function Profile() {
   const { user: authUser } = useAuth();
   const { t } = useTranslation();
+  const roleLabel = useRoleLabel();
   const owner: ResourceOwner = { type: OwnerType.Me };
   const addressesHydrated = useRef(false);
   const studiesHydrated = useRef(false);
@@ -157,7 +158,7 @@ function Profile() {
 
               <UserSummaryCard
                 label={t("fields.role")}
-                value={t(`roles.${profile.role}`)}
+                value={roleLabel(profile.role)}
               />
             </div>
 
